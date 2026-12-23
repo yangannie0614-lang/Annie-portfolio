@@ -124,3 +124,17 @@ h1,h2,h3,p{margin:0}
 /* Spectral runs a little small, so nudge body text up */
 body{font-size:17px;line-height:1.6}
 .proj-head p,.intention p,.detail li,.detail p,.row .notes p{font-size:19px}
+
+/* landing-page portrait: smaller, and framed so faces are not cut off.
+   To move the crop: change the second number in object-position
+   (0% = show the top of the photo, 50% = middle, 100% = bottom). */
+.hero .slot{flex:0 0 280px;min-width:0;width:280px;height:340px;border-radius:20px}
+.hero .slot img{object-position:center 20%}
+@media (max-width:700px){.hero .slot{flex:0 0 auto;width:100%;max-width:280px}}
+
+/* project cover images (cards on the landing page and "more work" page):
+   shorter, and cropped from near the top instead of dead centre.
+   To change the crop, edit the second number in object-position
+   (0% = top of the image, 50% = middle, 100% = bottom). */
+.project .slot{height:190px}
+.project .slot img{object-position:center 25%}
