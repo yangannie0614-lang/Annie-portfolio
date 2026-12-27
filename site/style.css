@@ -137,7 +137,7 @@ body{font-size:17px;line-height:1.6}
    To change the crop, edit the second number in object-position
    (0% = top of the image, 50% = middle, 100% = bottom). */
 .project .slot{height:190px}
-.project .slot img{object-position:center var(--cover-y,70%)}
+.project .slot img{object-position:center var(--cover-y,85%)}
 
 /* links inside the project intro paragraph */
 .proj-head p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
