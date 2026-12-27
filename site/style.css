@@ -146,3 +146,32 @@ body{font-size:17px;line-height:1.6}
 /* "Currently exploring" sub-section under Selected work */
 .sub-title{font-family:'Spectral',Georgia,'Times New Roman',serif;font-weight:400;font-size:28px;line-height:1.2;margin:64px 0 8px}
 .projects.solo .project{flex:0 1 calc(50% - 14px);min-width:min(460px,100%)}
+
+/* designed cover for projects without a photo (a photo named <slug>-1.jpg covers it) */
+.slot.cover{background:linear-gradient(135deg,#3A4FD7,#7585e6);color:#fff;font-family:'Spectral',Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;font-weight:500;padding:28px}
+
+/* research process flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 24px}
+.flow .pill{background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:500}
+.flow .arrow{color:var(--accent);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.steps li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.steps .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:15px;margin-bottom:12px}
+.steps h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.steps p{font-size:16px;line-height:1.55;color:var(--muted)}
+.detail .steps p{font-size:16px}
+
+/* results at a glance */
+.findings{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:8px 24px;margin-top:24px}
+.fg-row{display:grid;grid-template-columns:minmax(180px,1.7fr) repeat(3,1fr);align-items:center;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.fg-row:first-child{border-top:0}
+.fg-head{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:center}
+.fg-label strong{display:block;font-weight:600;color:var(--ink);font-size:17px}
+.fg-label span{display:block;font-size:14px;color:var(--muted)}
+.fg-cell{display:flex;justify-content:center}
+.dot{display:block;width:22px;height:22px;border-radius:50%}
+.dot-close{background:var(--accent)}
+.dot-none{background:transparent;border:2px solid var(--muted)}
+.dot-casual{background:#D9822B}
+.fg-caption{font-size:14px!important;margin-top:12px}
+@media (max-width:640px){.fg-row{grid-template-columns:1.4fr repeat(3,.7fr)}.fg-head{font-size:11px}.findings{padding:8px 14px}}
