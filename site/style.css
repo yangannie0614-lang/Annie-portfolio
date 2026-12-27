@@ -175,3 +175,4 @@ body{font-size:17px;line-height:1.6}
 .dot-casual{background:#D9822B}
 .fg-caption{font-size:14px!important;margin-top:12px}
 @media (max-width:640px){.fg-row{grid-template-columns:1.4fr repeat(3,.7fr)}.fg-head{font-size:11px}.findings{padding:8px 14px}}
+.project .slot img{object-fit:var(--cover-fit,cover)}
