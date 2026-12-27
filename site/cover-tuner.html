@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover tuner</title>
+<style>
+  body{margin:0;background:#F7F8FC;color:#171A2B;font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+  h1{font-weight:400;font-size:32px;margin:0 0 8px}
+  p.intro{color:#565B70;margin:0 0 28px}
+  .card{background:#fff;border:1px solid #E0E4F0;border-radius:16px;padding:20px;margin-bottom:24px}
+  .card h2{font-size:20px;margin:0 0 12px}
+  .preview{position:relative;width:100%;max-width:546px;background:#E3E8F7;border-radius:16px;overflow:hidden;margin:12px 0 16px;color:#565B70;font-size:14px}
+  .preview .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;display:none}
+  .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:10px;font-size:15px}
+  .row label{display:flex;align-items:center;gap:8px}
+  input[type=range]{width:220px}
+  output{font-variant-numeric:tabular-nums;min-width:44px;display:inline-block}
+  .result{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#F1F3FA;border-radius:8px;padding:10px 12px;word-break:break-all}
+  .note{font-size:14px;color:#565B70}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cover tuner</h1>
+  <p class="intro">Pick one of your cover images for each project, then drag the slider until the preview looks right. The preview is the same shape as the card on your site. Nothing is uploaded, because everything stays on your computer. When you're happy, send me the line under each preview, or take a screenshot of this page.</p>
+  <div id="cards"></div>
+  <p class="note">Position: 0% shows the top of the picture, 100% shows the bottom. "Show whole image" fits the entire picture inside the box instead of cropping it.</p>
+</div>
+<script>
+var PROJECTS = [
+  {slug:'paws-up', name:'Paws Up', h:240, y:50},
+  {slug:'imaginary-lab', name:'RA @ Imaginary Lab', h:240, y:50},
+  {slug:'personality', name:'Research Methods: Personality & Friendship', h:190, y:100},
+  {slug:'bow', name:'BOW Exchange', h:190, y:50},
+  {slug:'ai-shopping', name:'AI & Shopping', h:190, y:50}
+];
+var root = document.getElementById('cards');
+PROJECTS.forEach(function(p){
+  var c = document.createElement('div'); c.className='card'; c.id='card-'+p.slug;
+  c.innerHTML =
+    '<h2>'+p.name.replace('&','&amp;')+'</h2>'+
+    '<input type="file" accept="image/*">'+
+    '<div class="preview"><div class="hint">Choose an image above</div><img alt=""></div>'+
+    '<div class="row"><label>Position <input type="range" min="0" max="100" value="'+p.y+'" class="y"> <output class="yo">'+p.y+'%</output></label>'+
+    '<label>Box height <select class="h"><option>190</option><option>240</option><option>300</option><option>360</option></select> px</label>'+
+    '<label><input type="checkbox" class="fit"> Show whole image</label></div>'+
+    '<div class="result"></div>';
+  root.appendChild(c);
+  var file=c.querySelector('input[type=file]'), img=c.querySelector('img'), hint=c.querySelector('.hint'),
+      prev=c.querySelector('.preview'), y=c.querySelector('.y'), yo=c.querySelector('.yo'),
+      h=c.querySelector('.h'), fit=c.querySelector('.fit'), out=c.querySelector('.result');
+  h.value = String(p.h);
+  function update(){
+    var whole = fit.checked;
+    prev.style.aspectRatio = '546 / ' + h.value;
+    prev.style.background = whole ? '#fff' : '#E3E8F7';
+    img.style.objectFit = whole ? 'contain' : 'cover';
+    img.style.objectPosition = 'center ' + y.value + '%';
+    yo.textContent = y.value + '%';
+    var s = 'height:' + h.value + 'px;--cover-y:' + y.value + '%';
+    if (whole) s += ';--cover-fit:contain;background:#fff';
+    out.textContent = p.slug + '  →  ' + s;
+  }
+  file.addEventListener('change', function(){
+    var f=file.files[0]; if(!f) return;
+    img.src = URL.createObjectURL(f); img.style.display='block'; hint.style.display='none';
+  });
+  [y,h,fit].forEach(function(el){ el.addEventListener('input', update); el.addEventListener('change', update); });
+  update();
+});
+</script>
+</body>
+</html>
