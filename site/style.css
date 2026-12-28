@@ -176,3 +176,28 @@ body{font-size:17px;line-height:1.6}
 .fg-caption{font-size:14px!important;margin-top:12px}
 @media (max-width:640px){.fg-row{grid-template-columns:1.4fr repeat(3,.7fr)}.fg-head{font-size:11px}.findings{padding:8px 14px}}
 .project .slot img{object-fit:var(--cover-fit,cover)}
+
+/* Paws Up: story panels, stats and insight cards */
+.chain{margin-top:24px;display:flex;flex-direction:column;align-items:stretch}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 28px}
+.panel-tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.panel h3{font-size:22px;font-weight:600;margin-bottom:12px;color:var(--ink)}
+.detail .panel ul{margin:0;padding-left:22px}
+.detail .panel li{font-size:17px;line-height:1.55;margin-bottom:6px}
+.panel-accent{background:var(--accent);border-color:var(--accent)}
+.panel-accent .panel-tag,.panel-accent h3,.detail .panel-accent li{color:#fff}
+.down{align-self:center;width:36px;height:36px;margin:10px 0;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+.mini{font-size:22px;font-weight:600;margin:32px 0 14px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-num{font-size:38px;font-weight:600;color:var(--accent);line-height:1.1}
+.stat-label{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+.src-note{font-size:14px!important;margin-top:10px}
+.icards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.icard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.icard h3{font-size:19px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.detail .icard p{font-size:16px;line-height:1.55}
+.icard .src{margin-top:auto;padding-top:12px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.sources{padding-left:20px}
+.detail .sources li{font-size:15px;color:var(--muted);margin-bottom:6px}
+.sources a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
