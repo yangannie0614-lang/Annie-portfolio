@@ -7,6 +7,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Paws Up page styles (kept in this file so the page looks right even if style.css is out of date) */
+/* Paws Up: clearer structure (section bands, key facts, tables, cards) */
+.detail.big{padding-top:56px;padding-bottom:0;margin-top:8px}
+.detail.big h2{font-size:30px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);padding-bottom:14px;margin-bottom:24px;border-bottom:2px solid var(--line)}
+.detail.big > p.lead-in{font-size:18px;color:var(--muted);margin-bottom:20px}
+.detail.big li{font-size:18px}
+.mini{font-size:20px;font-weight:600;margin:36px 0 14px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kpi{background:var(--accent);color:#fff;border-radius:16px;padding:24px}
+.kpi-num{font-size:34px;font-weight:600;line-height:1.1}
+.kpi-label{font-size:16px;line-height:1.4;margin-top:8px;opacity:.92}
+.table-wrap{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--tint);text-align:left;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:12px 18px}
+.tbl td{padding:14px 18px;font-size:16px;line-height:1.5;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.tbl tbody tr:nth-child(even) td{background:#F4F6FC}
+.tbl td:first-child{width:30%}
+.tbl .src{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.dcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+.dcheck{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:12px}
+.dcard h4{font-size:18px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.detail .dcard p{font-size:16px;line-height:1.5;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-num{font-size:38px;font-weight:600;color:var(--accent);line-height:1.1}
+.stat-label{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+.src-note{font-size:14px!important;margin-top:10px}
+.sources{padding-left:20px}
+.detail .sources li{font-size:15px;color:var(--muted);margin-bottom:6px}
+.sources a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl td:first-child{width:100%;padding-bottom:2px;border-top:2px solid var(--line)}
+  .tbl td:not(:first-child){border-top:0;padding-top:4px}
+  .tbl tbody tr:first-child td:first-child{border-top:0}
+}
+
+/* Paws Up survey story: numbered cards leading to a design-direction card */
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.scard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.snum{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;margin-bottom:12px}
+.scard h4{font-size:19px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.detail .scard p{font-size:17px;line-height:1.55;color:var(--muted)}
+.arrow-down{width:40px;height:40px;margin:18px auto;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
+.direction{background:var(--tint);border-radius:16px;padding:24px 28px}
+.direction h4{font-size:20px;font-weight:600;margin-bottom:14px;color:var(--ink)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px}
+.detail .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;color:var(--ink);margin:0}
+.tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-top:1px}
+.scard h4,.direction h4,.dcard h4{margin-top:0}
+.scards .scard:last-child:nth-child(odd){grid-column:1 / -1}
+.detail .checks{padding-left:0}
+
+/* BOW Exchange: process stages */
+.detail.big > p{font-size:18px;line-height:1.6;color:var(--ink);margin-bottom:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 8px}
+.flow .pill{background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:500}
+.flow .arrow{color:var(--accent);font-weight:600}
+.challenge{margin-top:18px!important;font-weight:600;color:var(--ink)!important}
+.callout{background:var(--tint);border-left:5px solid var(--accent);border-radius:12px;padding:20px 24px;margin:20px 0}
+.callout-tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.detail .callout p{font-size:17px;line-height:1.6;color:var(--ink);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px!important}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.pcard h4{font-size:20px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.pwho{font-size:15px;color:var(--accent);font-weight:500;margin-bottom:12px}
+.detail .pcard ul{margin:0;padding-left:20px}
+.detail .pcard li{font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:8px}
+.stage-img{margin-top:20px}
+.stage-img img{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
+</style>
 </head>
 <body>
 
@@ -17,7 +92,7 @@
 
 <main>
 <section class="wrap narrow proj-head">
-  <div class="eyebrow">Project · Human-Computer Interaction</div>
+  <div class="eyebrow">UI/UX · Human-Computer Interaction</div>
   <h1>BOW Exchange</h1>
   <p>A prototype of a campus exchange app for BOW (Babson, Olin, Wellesley) students to sell or exchange unused items and find them a new owner. It began as a team project for my Human-Computer Interaction (HCI) course.</p>
   <div class="meta">
@@ -33,36 +108,44 @@
   </div>
 </section>
 
-<section class="wrap narrow detail">
-  <h2>What I did</h2>
-  <ul>
-    <li>Wrote survey questions and surveyed students from all three colleges to identify their pain points and the features they wanted.</li>
-    <li>Interviewed multiple students about their needs.</li>
-    <li>Conducted usability tests with students from all three colleges.</li>
-    <li>Sketched the initial prototype, mapped out the structure in Figma, and developed the final prototype.</li>
-  </ul>
+<section class="wrap narrow detail big">
+  <h2>Our process</h2>
+  <p class="lead-in">We worked through four stages, from understanding the problem to testing and refining a final prototype.</p>
+  <div class="flow" aria-hidden="true"><span class="pill">Discover the problem</span><span class="arrow">→</span><span class="pill">Define our users</span><span class="arrow">→</span><span class="pill">Prototype and test</span><span class="arrow">→</span><span class="pill">Final prototype</span></div>
 </section>
 
-<section class="wrap narrow detail">
-  <p><a class="btn btn-primary" href="https://www.figma.com/proto/QErPsjxVaQ5AI2vZbkpvEH/BOW-Exchange-Project?node-id=86-47&amp;p=f&amp;t=RiI86S8KLS8Tlxuk-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">View the Figma prototype →</a></p>
+<section class="wrap narrow detail big">
+  <h2>Stage 1: Discovering the problem</h2>
+  <p>We began by looking at how students at Wellesley, Babson, and Olin get the items they need. I wrote survey questions and surveyed students from all three colleges, and our team interviewed students in person.</p>
+  <p>Before the interviews, we wrote a long list of questions as a group and sorted them into five categories: background and context, current experience on your own campus, current experience on other campuses, motivations, and ideal experience. For each conversation, we picked the most relevant questions from each category. Our participants were students from all three colleges, including some who had cross-registered at other campuses and some who had not. Many were asked to walk through how they would get a paintbrush for a class, which placed them in a real situation.</p>
+  <h3 class="mini">What we learned</h3>
+  <div class="scards"><div class="scard"><div class="snum">1</div><h4>Students would rather not travel</h4><p>Many students don&#x27;t want to travel to another campus to get or sell an item. They would rather order on Amazon, which is more convenient.</p></div><div class="scard"><div class="snum">2</div><h4>Familiarity matters</h4><p>Most students borrow from and sell to people they already know. They want to avoid scams and the hassle of meeting a stranger.</p></div><div class="scard"><div class="snum">3</div><h4>A drop-off spot helps</h4><p>Students preferred a drop-off place where they can pick up an item whenever it suits them.</p></div><div class="scard"><div class="snum">4</div><h4>Habit beats convenience</h4><p>When asked to find an item, students&#x27; first instinct was to buy it online, even when asking someone on campus would have been quicker. One student realized she could have had the item in about five minutes, but couldn&#x27;t explain her choice: “I don&#x27;t know why I did that.”</p></div></div>
+  <p class="challenge">The challenge: an exchange has to be so frictionless that it can overcome the habit of buying online.</p>
+  <div class="callout"><div class="callout-tag">Problem statement</div><p>BOW students need a way to get single-use or short-term items that is more convenient than borrowing from peers, which takes a lot of coordination, and less wasteful than buying new items online. Right now, the effort of arranging a face-to-face exchange is greater than the friction of buying something new online, even when borrowing would be faster and more sustainable. We set out to build a low-effort platform that lowers the barriers to lending across the three campuses.</p></div>
+  <p class="links"><a class="btn btn-outline" href="https://docs.google.com/document/d/1VDiYQNRRDf8pHsxwiF7K1eSYnGLZARno_qD7mzOvm0g/edit?tab=t.0" target="_blank" rel="noopener">Interview protocol →</a> <a class="btn btn-outline" href="https://docs.google.com/document/d/1wGsjKXEoSfEUT3WxpqWrhrgNeGIcTFo0H6HAIGpbOYY/edit?usp=sharing" target="_blank" rel="noopener">Interview notes →</a></p>
 </section>
 
-<!-- Images: add images/bow-1.jpg and images/bow-2.jpg. Edit the "Your notes" text below. -->
-<section class="wrap narrow row">
-  <div class="slot">Image 1: add a photo, screenshot, or chart<img src="images/bow-1.jpg" alt="BOW Exchange" onerror="this.style.display='none'"></div>
-  <div class="notes">
-    <h3>Your notes</h3>
-    <p>Add your own description here: what this image shows, what you did, and what you learned.</p>
-  </div>
+<section class="wrap narrow detail big">
+  <h2>Stage 2: Personas and storyboard</h2>
+  <p>From our research, we created personas and narrowed them down to two to design for. We then storyboarded the situation in which each user would use our app.</p>
+  <div class="personas"><div class="pcard"><h4>Tina the Trader</h4><div class="pwho">19-year-old Wellesley sophomore studying Computer Science, cross-registered at Olin</div><ul><li>Goal: save money by borrowing items or buying second-hand.</li><li>Frustration: coordinating a pick-up with someone she doesn&#x27;t know, on a campus she doesn&#x27;t know well. Getting one calculator took several reschedules.</li><li>Very online, so she notices new platforms quickly.</li></ul></div><div class="pcard"><h4>Holly the Habitual Buyer</h4><div class="pwho">21-year-old Olin senior studying Mechanical Engineering</div><ul><li>Goal: finish her classes and projects with as little friction as possible.</li><li>Relies on Amazon because one click beats arranging a meet-up, and unused items end up in a drawer.</li><li>Frustration: inefficiency, like delivery delays or scheduling a hand-off. She checks campus group chats less often.</li></ul></div></div>
+  <p class="links"><a class="btn btn-outline" href="https://docs.google.com/presentation/d/1wdMixvBYBud0laMqb13SJYABVeYo0ndek8ZOUY1-IEI/edit?slide=id.gd431007ba2_0_208#slide=id.gd431007ba2_0_208" target="_blank" rel="noopener">Stage-two presentation and storyboard →</a></p>
 </section>
 
-<section class="wrap narrow row">
-  <div class="notes">
-    <h3>Your notes</h3>
-    <p>Add your own description here: what this image shows, what you did, and what you learned.</p>
-  </div>
-  <div class="slot">Image 2: add another photo, screenshot, or chart<img src="images/bow-2.jpg" alt="BOW Exchange" onerror="this.style.display='none'"></div>
+<section class="wrap narrow detail big">
+  <h2>Stage 3: Wireframe and testing</h2>
+  <p>I created a wireframe of the app and filmed a walkthrough video of our prototype draft. We then ran practice sessions with students to see whether the wireframe needed any changes.</p>
+  <p class="links"><a class="btn btn-outline" href="https://drive.google.com/file/d/1EdcKi8EZNX9udCBE7vNYiBDmcnp-K6kR/view?usp=sharing" target="_blank" rel="noopener">Watch the wireframe walkthrough →</a></p>
+  <div class="stage-img"><img src="images/bow-wireframe.jpg" alt="Wireframe of the BOW Exchange app" onerror="this.parentNode.style.display='none'"></div>
 </section>
+
+<section class="wrap narrow detail big">
+  <h2>Stage 4: The final prototype</h2>
+  <p>Using the feedback from those practice sessions, we made changes and produced our final prototype.</p>
+  <p class="links"><a class="btn btn-primary" href="https://www.figma.com/proto/QErPsjxVaQ5AI2vZbkpvEH/BOW-Exchange-Project?node-id=86-47&amp;p=f&amp;t=RiI86S8KLS8Tlxuk-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">View the Figma prototype →</a></p>
+  <div class="stage-img"><img src="images/bow-final.jpg" alt="Final prototype of the BOW Exchange app" onerror="this.parentNode.style.display='none'"></div>
+</section>
+
 </main>
 
 <footer class="site-footer">
