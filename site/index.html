@@ -8,6 +8,133 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Landing page styles (kept in this file so the page looks right even if style.css is out of date) */
+/* landing-page portrait: smaller, and framed so faces are not cut off.
+   To move the crop: change the second number in object-position
+   (0% = show the top of the photo, 50% = middle, 100% = bottom). */
+.hero .slot{flex:0 0 400px;min-width:0;width:400px;height:500px;border-radius:20px}
+.hero .slot img{object-position:center 20%}
+@media (max-width:900px){.hero .slot{flex:0 0 auto;width:100%;max-width:360px;height:440px}}
+
+/* project cover images (cards on the landing page and "more work" page):
+   shorter, and cropped from near the top instead of dead centre.
+   To change the crop, edit the second number in object-position
+   (0% = top of the image, 50% = middle, 100% = bottom). */
+.project .slot{height:190px}
+.project .slot img{object-position:center var(--cover-y,85%)}
+
+/* links inside the project intro paragraph */
+.proj-head p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.proj-head p a:hover{opacity:.8}
+
+/* "Currently exploring" sub-section under Selected work */
+.sub-title{font-family:'Spectral',Georgia,'Times New Roman',serif;font-weight:400;font-size:28px;line-height:1.2;margin:64px 0 8px}
+.projects.solo .project{flex:0 1 calc(50% - 14px);min-width:min(460px,100%)}
+
+/* designed cover for projects without a photo (a photo named <slug>-1.jpg covers it) */
+.slot.cover{background:linear-gradient(135deg,#3A4FD7,#7585e6);color:#fff;font-family:'Spectral',Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;font-weight:500;padding:28px}
+
+/* research process flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 24px}
+.flow .pill{background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:500}
+.flow .arrow{color:var(--accent);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.steps li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.steps .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:15px;margin-bottom:12px}
+.steps h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.steps p{font-size:16px;line-height:1.55;color:var(--muted)}
+.detail .steps p{font-size:16px}
+
+/* results at a glance */
+.findings{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:8px 24px;margin-top:24px}
+.fg-row{display:grid;grid-template-columns:minmax(180px,1.7fr) repeat(3,1fr);align-items:center;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.fg-row:first-child{border-top:0}
+.fg-head{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:center}
+.fg-label strong{display:block;font-weight:600;color:var(--ink);font-size:17px}
+.fg-label span{display:block;font-size:14px;color:var(--muted)}
+.fg-cell{display:flex;justify-content:center}
+.dot{display:block;width:22px;height:22px;border-radius:50%}
+.dot-close{background:var(--accent)}
+.dot-none{background:transparent;border:2px solid var(--muted)}
+.dot-casual{background:#D9822B}
+.fg-caption{font-size:14px!important;margin-top:12px}
+@media (max-width:640px){.fg-row{grid-template-columns:1.4fr repeat(3,.7fr)}.fg-head{font-size:11px}.findings{padding:8px 14px}}
+.project .slot img{object-fit:var(--cover-fit,cover)}
+
+/* Paws Up: clearer structure (section bands, key facts, tables, cards) */
+.detail.big{padding-top:56px;padding-bottom:0;margin-top:8px}
+.detail.big h2{font-size:30px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);padding-bottom:14px;margin-bottom:24px;border-bottom:2px solid var(--line)}
+.detail.big > p.lead-in{font-size:18px;color:var(--muted);margin-bottom:20px}
+.detail.big li{font-size:18px}
+.mini{font-size:20px;font-weight:600;margin:36px 0 14px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kpi{background:var(--accent);color:#fff;border-radius:16px;padding:24px}
+.kpi-num{font-size:34px;font-weight:600;line-height:1.1}
+.kpi-label{font-size:16px;line-height:1.4;margin-top:8px;opacity:.92}
+.table-wrap{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--tint);text-align:left;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:12px 18px}
+.tbl td{padding:14px 18px;font-size:16px;line-height:1.5;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.tbl tbody tr:nth-child(even) td{background:#F4F6FC}
+.tbl td:first-child{width:30%}
+.tbl .src{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.dcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+.dcheck{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:12px}
+.dcard h4{font-size:18px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.detail .dcard p{font-size:16px;line-height:1.5;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-num{font-size:38px;font-weight:600;color:var(--accent);line-height:1.1}
+.stat-label{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+.src-note{font-size:14px!important;margin-top:10px}
+.sources{padding-left:20px}
+.detail .sources li{font-size:15px;color:var(--muted);margin-bottom:6px}
+.sources a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl td:first-child{width:100%;padding-bottom:2px;border-top:2px solid var(--line)}
+  .tbl td:not(:first-child){border-top:0;padding-top:4px}
+  .tbl tbody tr:first-child td:first-child{border-top:0}
+}
+
+/* Paws Up survey story: numbered cards leading to a design-direction card */
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.scard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.snum{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;margin-bottom:12px}
+.scard h4{font-size:19px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.detail .scard p{font-size:17px;line-height:1.55;color:var(--muted)}
+.arrow-down{width:40px;height:40px;margin:18px auto;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
+.direction{background:var(--tint);border-radius:16px;padding:24px 28px}
+.direction h4{font-size:20px;font-weight:600;margin-bottom:14px;color:var(--ink)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px}
+.detail .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;color:var(--ink);margin:0}
+.tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-top:1px}
+.scard h4,.direction h4,.dcard h4{margin-top:0}
+.scards .scard:last-child:nth-child(odd){grid-column:1 / -1}
+.detail .checks{padding-left:0}
+
+/* BOW Exchange: process stages */
+.detail.big > p{font-size:18px;line-height:1.6;color:var(--ink);margin-bottom:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 8px}
+.flow .pill{background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:500}
+.flow .arrow{color:var(--accent);font-weight:600}
+.challenge{margin-top:18px!important;font-weight:600;color:var(--ink)!important}
+.callout{background:var(--tint);border-left:5px solid var(--accent);border-radius:12px;padding:20px 24px;margin:20px 0}
+.callout-tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.detail .callout p{font-size:17px;line-height:1.6;color:var(--ink);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px!important}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.pcard h4{font-size:20px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.pwho{font-size:15px;color:var(--accent);font-weight:500;margin-bottom:12px}
+.detail .pcard ul{margin:0;padding-left:20px}
+.detail .pcard li{font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:8px}
+.stage-img{margin-top:20px}
+.stage-img img{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
+</style>
 </head>
 <body id="top">
 
