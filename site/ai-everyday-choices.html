@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Everyday Choices | Annie Yang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Paws Up page styles (kept in this file so the page looks right even if style.css is out of date) */
+/* Paws Up: clearer structure (section bands, key facts, tables, cards) */
+.detail.big{padding-top:56px;padding-bottom:0;margin-top:8px}
+.detail.big h2{font-size:30px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);padding-bottom:14px;margin-bottom:24px;border-bottom:2px solid var(--line)}
+.detail.big > p.lead-in{font-size:18px;color:var(--muted);margin-bottom:20px}
+.detail.big li{font-size:18px}
+.mini{font-size:20px;font-weight:600;margin:36px 0 14px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kpi{background:var(--accent);color:#fff;border-radius:16px;padding:24px}
+.kpi-num{font-size:34px;font-weight:600;line-height:1.1}
+.kpi-label{font-size:16px;line-height:1.4;margin-top:8px;opacity:.92}
+.table-wrap{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--tint);text-align:left;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:12px 18px}
+.tbl td{padding:14px 18px;font-size:16px;line-height:1.5;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.tbl tbody tr:nth-child(even) td{background:#F4F6FC}
+.tbl td:first-child{width:30%}
+.tbl .src{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.dcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+.dcheck{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:12px}
+.dcard h4{font-size:18px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.detail .dcard p{font-size:16px;line-height:1.5;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-num{font-size:38px;font-weight:600;color:var(--accent);line-height:1.1}
+.stat-label{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+.src-note{font-size:14px!important;margin-top:10px}
+.sources{padding-left:20px}
+.detail .sources li{font-size:15px;color:var(--muted);margin-bottom:6px}
+.sources a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl td:first-child{width:100%;padding-bottom:2px;border-top:2px solid var(--line)}
+  .tbl td:not(:first-child){border-top:0;padding-top:4px}
+  .tbl tbody tr:first-child td:first-child{border-top:0}
+}
+
+/* Paws Up survey story: numbered cards leading to a design-direction card */
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.scard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.snum{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;margin-bottom:12px}
+.scard h4{font-size:19px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.detail .scard p{font-size:17px;line-height:1.55;color:var(--muted)}
+.arrow-down{width:40px;height:40px;margin:18px auto;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
+.direction{background:var(--tint);border-radius:16px;padding:24px 28px}
+.direction h4{font-size:20px;font-weight:600;margin-bottom:14px;color:var(--ink)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px}
+.detail .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;color:var(--ink);margin:0}
+.tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-top:1px}
+.scard h4,.direction h4,.dcard h4{margin-top:0}
+.scards .scard:last-child:nth-child(odd){grid-column:1 / -1}
+.detail .checks{padding-left:0}
+
+/* BOW Exchange: process stages */
+.detail.big > p{font-size:18px;line-height:1.6;color:var(--ink);margin-bottom:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 8px}
+.flow .pill{background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:500}
+.flow .arrow{color:var(--accent);font-weight:600}
+.challenge{margin-top:18px!important;font-weight:600;color:var(--ink)!important}
+.callout{background:var(--tint);border-left:5px solid var(--accent);border-radius:12px;padding:20px 24px;margin:20px 0}
+.callout-tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.detail .callout p{font-size:17px;line-height:1.6;color:var(--ink);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px!important}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.pcard h4{font-size:20px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.pwho{font-size:15px;color:var(--accent);font-weight:500;margin-bottom:12px}
+.detail .pcard ul{margin:0;padding-left:20px}
+.detail .pcard li{font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:8px}
+.stage-img{margin-top:20px}
+.stage-img img{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
+
+/* AI & Everyday Choices: staged plan with status badges */
+.stages{display:flex;flex-direction:column;gap:12px}
+.stage{display:flex;gap:18px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.stage.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.stage .snum{flex:none;margin-bottom:0}
+.stage-body{flex:1;min-width:0}
+.stage h4{font-size:19px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.detail .stage p{font-size:16.5px;line-height:1.5;color:var(--muted);margin:0}
+.badge{flex:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;white-space:nowrap;margin-top:2px}
+.badge.done{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.badge.doing{background:var(--tint);color:var(--accent);border:1px solid var(--accent)}
+.badge.next{background:transparent;color:var(--muted);border:1px solid var(--line)}
+@media (max-width:640px){.stage{flex-wrap:wrap}.stage-body{flex-basis:calc(100% - 50px)}.badge{margin-left:48px}}
+.detail .dcard p{font-size:16.5px}
+</style>
+</head>
+<body>
+
+<header class="wrap narrow site-header">
+  <a class="back-link" href="index.html#work">← All work</a>
+  <a class="brand" href="index.html">Annie Yang</a>
+</header>
+
+<main>
+<section class="wrap narrow proj-head">
+  <div class="eyebrow">In progress · Consumer insight &amp; AI</div>
+  <h1>AI &amp; Everyday Choices</h1>
+  <p>An independent research project on how people use AI in everyday life, from what to buy to where to eat and how to plan a trip, and on how much they trust and rely on it.</p>
+  <div class="meta">
+    <div><div class="meta-label">Year</div><div class="chips"><span class="chip">2026</span></div></div>
+    <div><div class="meta-label">Status</div><div class="chips"><span class="chip">In progress</span></div></div>
+  </div>
+</section>
+
+<section class="wrap narrow intention">
+  <div class="box">
+    <h2>Initial intention</h2>
+    <p>I first became interested in this after using an LLM to help me track down the physical Nintendo Switch game cards I wanted. I wondered whether they would go on sale during Black Friday, and I didn&#x27;t want to check every retailer every day to see whether the price fit my range. Since then, I have used AI for more of my life, including planning my travels for my upcoming semester abroad in Barcelona. When I talked with friends, many were doing the same: asking AI what to buy, what to see, and even where to eat. I wanted to understand this trend better, including how people use AI in their daily decisions and how much they trust and rely on it. Eventually, I want to turn what I find into recommendations for companies: how to be recommended by AI, and whether advertising inside AI answers would reach consumers.</p>
+  </div>
+</section>
+
+<section class="wrap narrow detail big">
+  <h2>What I did</h2>
+  <ul>
+    <li>Noticed that my generation increasingly turns to AI to help with daily life, and talked with friends to see whether they had the same experience.</li>
+    <li>Framed the research questions: how much people use, trust, and rely on AI for everyday decisions, with a focus on consumption.</li>
+    <li>Designing a survey on how people use AI to decide what to buy, see, eat, and where to travel, and how they would react to companies appearing or advertising in AI answers (in process).</li>
+  </ul>
+</section>
+
+<section class="wrap narrow detail big">
+  <h2>The plan</h2>
+  <p class="lead-in">I&#x27;m recording each stage as I go. The page will update as the project moves forward.</p>
+  <div class="flow" aria-hidden="true"><span class="pill">Notice the trend</span><span class="arrow">→</span><span class="pill">Frame the question</span><span class="arrow">→</span><span class="pill">Design the survey</span><span class="arrow">→</span><span class="pill">Collect responses</span><span class="arrow">→</span><span class="pill">Analyze and recommend</span></div>
+  <div class="stages" style="margin-top:22px">
+    <div class="stage"><div class="snum">1</div><div class="stage-body"><h4>Noticing the trend</h4><p>I noticed that my generation uses AI more and more in daily life, starting with my own Black Friday search and my trip planning, and found in conversations with friends that they do the same.</p></div><span class="badge done">Done</span></div>
+    <div class="stage"><div class="snum">2</div><div class="stage-body"><h4>Framing the question</h4><p>How much do consumers use, trust, and rely on AI for everyday choices, and what does that mean for how companies should use it?</p></div><span class="badge done">Done</span></div>
+    <div class="stage now"><div class="snum">3</div><div class="stage-body"><h4>Designing the survey</h4><p>Writing questions on how often people use AI, how much they trust it compared with other sources, how much they act on it, and how they feel about companies appearing or advertising in AI answers.</p></div><span class="badge doing">In progress</span></div>
+    <div class="stage"><div class="snum">4</div><div class="stage-body"><h4>Collecting responses</h4><p>Sending the survey out and gathering responses.</p></div><span class="badge next">Up next</span></div>
+    <div class="stage"><div class="snum">5</div><div class="stage-body"><h4>Analyzing and recommending</h4><p>Comparing trust in AI with other sources, then turning the results into advice for companies.</p></div><span class="badge next">Up next</span></div>
+  </div>
+</section>
+
+<section class="wrap narrow detail big">
+  <h2>What I want to find out for companies</h2>
+  <p class="lead-in">The survey is about consumers, but the goal is to say something useful to the companies they buy from.</p>
+  <div class="dcards">
+    <div class="dcard"><div class="dcheck">1</div><h4>Being recommended by AI</h4><p>How can companies write and organize what they say about themselves, such as product details, prices, and hours, so AI describes them accurately and recommends them when it fits?</p></div>
+    <div class="dcard"><div class="dcheck">2</div><h4>Reaching people who ask AI</h4><p>Would ads or sponsored results inside AI answers reach consumers, and would they trust them or click on them? That depends on how much people rely on AI to begin with.</p></div>
+  </div>
+</section>
+
+<section class="wrap narrow detail big">
+  <h2>How the survey is organized</h2>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th>Part</th><th>What it asks</th></tr></thead><tbody>
+    <tr><td>Use</td><td>Which everyday decisions people ask AI about, such as shopping, food, entertainment, and travel, and how often.</td></tr>
+    <tr><td>Trust</td><td>How much people trust AI recommendations compared with friends, online reviews, search results, and social media.</td></tr>
+    <tr><td>Reliance</td><td>Whether people have bought or booked something because of AI, how often they check another source first, and how that changes as the stakes rise.</td></tr>
+    <tr><td>Company side</td><td>Whether people visit a brand&#x27;s website after AI recommends it, what would make them trust how AI describes a company, and how they feel about sponsored results.</td></tr>
+    <tr><td>In their own words</td><td>Two open-ended questions about a time AI helped and a time it steered them wrong.</td></tr>
+  </tbody></table></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap narrow"><a href="index.html#work">← Back to all work</a><span>© 2026 Annie (Qingrong) Yang</span></div>
+</footer>
+
+</body>
+</html>
